@@ -1,0 +1,183 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-wall","type":"color","label":"Wall","default":"#2E3A4E"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#FFF4E2"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#FF6B4A"},
+    {"id":"font-display","type":"string","label":"Display font","default":"FilmDisplay"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "FilmDisplay";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "FilmDisplay";
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2");
+      }
+      :root {
+        --color-wall: #2e3a4e;
+        --color-ink: #fff4e2;
+        --color-accent: #ff6b4a;
+        --font-display: "FilmDisplay";
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-wall);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="bedroom"
+        data-composition-id="bedroom"
+        data-composition-src="compositions/bedroom.html"
+        data-start="0"
+        data-duration="12.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="kitchen"
+        data-composition-id="kitchen"
+        data-composition-src="compositions/kitchen.html"
+        data-start="12.5"
+        data-duration="10.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- SFX: bundled Pixabay-licensed effects, one cause each, two lanes where they overlap -->
+      <audio
+        id="sfx-rewind"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="0.19"
+        data-duration="0.575"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfx-alarm"
+        class="clip"
+        src="assets/sfx/ping.mp3"
+        data-start="1.64"
+        data-duration="1.32"
+        data-track-index="4"
+        data-volume="1.6"
+      ></audio>
+      <audio
+        id="sfx-tap1"
+        class="clip"
+        src="assets/sfx/ping.mp3"
+        data-start="4.39"
+        data-duration="1.32"
+        data-track-index="3"
+        data-volume="0.9"
+      ></audio>
+      <audio
+        id="sfx-tap2"
+        class="clip"
+        src="assets/sfx/ping.mp3"
+        data-start="5.49"
+        data-duration="1.32"
+        data-track-index="4"
+        data-volume="0.9"
+      ></audio>
+      <audio
+        id="sfx-cut"
+        class="clip"
+        src="assets/sfx/whoosh.mp3"
+        data-start="12.34"
+        data-duration="0.575"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfx-turn"
+        class="clip"
+        src="assets/sfx/chime.mp3"
+        data-start="19.12"
+        data-duration="2.544"
+        data-track-index="4"
+        data-volume="1.6"
+        data-fade-out="0.8"
+      ></audio>
+      <audio
+        id="sfx-riser"
+        class="clip"
+        src="assets/sfx/riser.mp3"
+        data-start="19.9"
+        data-media-start="0.8"
+        data-duration="2.6"
+        data-track-index="3"
+        data-volume="0.9"
+        data-fade-in="0.3"
+      ></audio>
+      <audio
+        id="sfx-impact"
+        class="clip"
+        src="assets/sfx/impact-bass-1.mp3"
+        data-start="22.4"
+        data-duration="0.6"
+        data-track-index="4"
+        data-volume="0.7"
+        data-fade-out="0.35"
+      ></audio>
+
+      <!-- music bed: composed locally (tools/make-bed.py), 96 BPM, ends unresolved on the hook -->
+      <audio
+        id="music-bed"
+        class="clip"
+        src="assets/music/morning.wav"
+        data-start="0"
+        data-duration="23"
+        data-track-index="5"
+        data-volume="0.5"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

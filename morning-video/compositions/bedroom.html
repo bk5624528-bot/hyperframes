@@ -1,0 +1,307 @@
+<template id="bedroom-template">
+  <div id="bedroom-scene" class="scene" data-composition-id="bedroom" data-width="1920" data-height="1080">
+    <svg id="b-world" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <!-- dawn bedroom -->
+      <rect width="1920" height="1080" fill="#2E3A4E" />
+      <rect y="860" width="1920" height="220" fill="#242E3E" />
+
+      <!-- window, first light at its sill -->
+      <rect x="1420" y="110" width="340" height="300" fill="#1C2433" stroke="#5A6B85" stroke-width="14" />
+      <rect x="1434" y="342" width="312" height="54" fill="#4A5B77" />
+      <line x1="1590" y1="110" x2="1590" y2="410" stroke="#5A6B85" stroke-width="10" />
+      <line x1="1420" y1="260" x2="1760" y2="260" stroke="#5A6B85" stroke-width="10" />
+
+      <!-- nightstand -->
+      <rect x="150" y="640" width="360" height="220" fill="#3A4A61" />
+      <rect x="150" y="640" width="360" height="14" fill="#4A5C77" />
+      <line x1="170" y1="752" x2="490" y2="752" stroke="#2A3444" stroke-width="6" />
+
+      <!-- digital clock: the three snoozes -->
+      <g id="b-clock">
+        <rect x="185" y="548" width="200" height="92" rx="12" fill="#16161C" stroke="#3A3A46" stroke-width="4" />
+        <text id="b-d1" x="214" y="618" font-size="62" font-weight="700" fill="#FF6B4A" letter-spacing="3">6:45</text>
+        <text id="b-d2" x="214" y="618" font-size="62" font-weight="700" fill="#FF6B4A" letter-spacing="3" opacity="0">6:54</text>
+        <text id="b-d3" x="214" y="618" font-size="62" font-weight="700" fill="#FF6B4A" letter-spacing="3" opacity="0">7:03</text>
+      </g>
+
+      <!-- phone propped on the nightstand -->
+      <g id="b-phone">
+        <rect x="415" y="530" width="118" height="190" rx="14" fill="#12151C" stroke="#3A3A46" stroke-width="4" />
+        <rect x="425" y="542" width="98" height="166" rx="6" fill="#0E1420" />
+        <rect id="b-screen-glow" x="425" y="542" width="98" height="166" rx="6" fill="#CFE3F5" opacity="0" />
+      </g>
+
+      <!-- bed, sleeper under the blanket -->
+      <rect x="560" y="520" width="34" height="300" fill="#5A4632" />
+      <rect x="560" y="760" width="1260" height="60" fill="#5A4632" />
+      <rect x="600" y="820" width="30" height="42" fill="#4A3A2C" />
+      <rect x="1748" y="820" width="30" height="42" fill="#4A3A2C" />
+      <rect x="575" y="690" width="1230" height="80" rx="18" fill="#DCE3EC" />
+      <rect x="605" y="636" width="310" height="72" rx="32" fill="#FFF7EA" />
+      <circle cx="745" cy="652" r="54" fill="#E8B48C" />
+      <path d="M699 636 A54 54 0 0 1 793 644 L784 658 A42 42 0 0 0 707 650 Z" fill="#2E2620" />
+      <path d="M708 656 q13 10 26 0" stroke="#2E2620" stroke-width="4" fill="none" stroke-linecap="round" />
+      <path
+        d="M840 706 C990 636 1330 626 1530 658 C1670 682 1745 710 1795 744 L1795 778 L830 778 Z"
+        fill="#B9C4D4"
+      />
+      <path
+        d="M840 706 C990 636 1330 626 1530 658 C1670 682 1745 710 1795 744"
+        stroke="#DCE3EC"
+        stroke-width="10"
+        fill="none"
+      />
+
+      <!-- drifting thought-math over the wall -->
+      <text id="b-n1" class="b-thought" x="990" y="272">9 MIN</text>
+      <text id="b-n2" class="b-thought" x="1188" y="412">14 MIN</text>
+      <text id="b-n3" class="b-thought" x="1012" y="548">6 MIN</text>
+      <text id="b-n4" class="b-thought" x="1318" y="330">11 MIN</text>
+      <text id="b-n5" class="b-thought" x="1252" y="560">3 MIN</text>
+    </svg>
+
+    <div id="b-hook" class="clip cap cap-hook" data-start="0.35" data-duration="1.55" data-track-index="2">
+      <span class="hl">LET'S BACK UP.</span>
+    </div>
+
+    <div id="b-alarm" class="clip cap cap-alarm" data-start="1.9" data-duration="2.75" data-track-index="2">
+      <span class="al-1">6:45 A.M.</span>
+      <span class="al-2">ALARM GOES OFF.</span>
+      <span class="al-3">SAME AS ALWAYS.</span>
+    </div>
+
+    <div id="b-snooze" class="clip cap cap-snooze" data-start="4.65" data-duration="2.3" data-track-index="2">
+      <span class="sn-1">YOU HIT SNOOZE.</span>
+      <span class="sn-2">THEN HIT IT AGAIN.</span>
+    </div>
+
+    <div id="b-math" class="clip cap cap-math" data-start="6.95" data-duration="5.55" data-track-index="2">
+      <span class="mt-1">6 MINUTES FINDING YOUR PHONE.</span>
+      <span class="mt-2">+ 5 MINUTES SCROLLING.</span>
+      <span class="mt-3">+ 4 MINUTES STANDING.</span>
+      <span class="mt-4">+ 3 MINUTES WAITING.</span>
+    </div>
+  </div>
+
+<style>
+  #bedroom-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #2e3a4e;
+  }
+  #bedroom-scene svg {
+    position: absolute;
+    inset: 0;
+  }
+  #bedroom-scene .cap {
+    position: absolute;
+    left: 192px;
+    top: 150px;
+    width: 1250px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: #fff4e2;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  #bedroom-scene .cap span {
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  #bedroom-scene .cap-hook span {
+    font-size: 96px;
+    line-height: 1;
+  }
+  #bedroom-scene .cap-alarm span {
+    font-size: 76px;
+    line-height: 1.08;
+  }
+  #bedroom-scene .cap-alarm .al-1 {
+    font-size: 148px;
+    color: #ff6b4a;
+  }
+  #bedroom-scene .cap-snooze span {
+    font-size: 76px;
+    line-height: 1.08;
+  }
+  #bedroom-scene .cap-math {
+    gap: 8px;
+  }
+  #bedroom-scene .cap-math span {
+    font-size: 62px;
+    line-height: 1.18;
+    color: #dce3ec;
+  }
+  #bedroom-scene .cap-math .mt-1,
+  #bedroom-scene .cap-math .mt-4 {
+    color: #fff4e2;
+  }
+  #bedroom-scene .b-thought {
+    font-family: var(--font-display, "FilmDisplay"), sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    fill: #dce3ec;
+    letter-spacing: 0.04em;
+    opacity: 0;
+  }
+</style>
+
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["bedroom"] = tl;
+  tl.seek(0);
+
+  /* A1 — rewind hook */
+  tl.fromTo(
+    "#b-hook .hl",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "power3.out" },
+    0.35
+  );
+  tl.to("#b-hook .hl", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.75);
+
+  /* clock digits glitch once as the rewind lands */
+  tl.to(
+    "#b-clock",
+    { keyframes: [{ opacity: 0.35, duration: 0.05 }, { opacity: 1, duration: 0.05 }] },
+    0.45
+  );
+
+  /* A2 — the alarm */
+  tl.fromTo(
+    "#b-alarm .al-1",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    1.9
+  );
+  tl.fromTo(
+    "#b-alarm .al-2",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    3.05
+  );
+  tl.fromTo(
+    "#b-alarm .al-3",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    3.55
+  );
+  tl.to("#b-alarm span", { opacity: 0, filter: "blur(8px)", duration: 0.13, ease: "power2.in" }, 4.5);
+
+  /* the alarm rings: clock shakes, phone screen wakes */
+  tl.to(
+    "#b-clock",
+    {
+      keyframes: [
+        { x: -5, duration: 0.05 },
+        { x: 5, duration: 0.05 },
+        { x: -4, duration: 0.05 },
+        { x: 4, duration: 0.05 },
+        { x: 0, duration: 0.05 },
+      ],
+      ease: "none",
+    },
+    1.95
+  );
+  tl.set("#b-screen-glow", { opacity: 0.85 }, 1.95);
+
+  /* A3 — snooze */
+  tl.fromTo(
+    "#b-snooze .sn-1",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    4.65
+  );
+  tl.fromTo(
+    "#b-snooze .sn-2",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    5.25
+  );
+  tl.to("#b-snooze span", { opacity: 0, filter: "blur(8px)", duration: 0.13, ease: "power2.in" }, 6.8);
+
+  /* snooze taps: clock flips, screen pulses */
+  tl.set("#b-d1", { opacity: 0 }, 4.7);
+  tl.set("#b-d2", { opacity: 1 }, 4.7);
+  tl.to("#b-screen-glow", { opacity: 1, duration: 0.08 }, 4.7);
+  tl.to("#b-screen-glow", { opacity: 0.85, duration: 0.22 }, 4.8);
+  tl.to(
+    "#b-clock",
+    {
+      keyframes: [
+        { x: -4, duration: 0.05 },
+        { x: 4, duration: 0.05 },
+        { x: 0, duration: 0.05 },
+      ],
+      ease: "none",
+    },
+    4.7
+  );
+
+  tl.set("#b-d2", { opacity: 0 }, 5.8);
+  tl.set("#b-d3", { opacity: 1 }, 5.8);
+  tl.to("#b-screen-glow", { opacity: 1, duration: 0.08 }, 5.8);
+  tl.to("#b-screen-glow", { opacity: 0.85, duration: 0.22 }, 5.9);
+  tl.to(
+    "#b-clock",
+    {
+      keyframes: [
+        { x: -4, duration: 0.05 },
+        { x: 4, duration: 0.05 },
+        { x: 0, duration: 0.05 },
+      ],
+      ease: "none",
+    },
+    5.8
+  );
+
+  /* A4 — the math stacks */
+  tl.fromTo(
+    "#b-math .mt-1",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    6.95
+  );
+  tl.fromTo(
+    "#b-math .mt-2",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    8.3
+  );
+  tl.fromTo(
+    "#b-math .mt-3",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    9.7
+  );
+  tl.fromTo(
+    "#b-math .mt-4",
+    { opacity: 0, filter: "blur(12px)", y: 24 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" },
+    10.9
+  );
+
+  /* drifting thought-numbers behind the stack */
+  const thoughts = [
+    ["#b-n1", 7.3],
+    ["#b-n2", 8.2],
+    ["#b-n3", 9.1],
+    ["#b-n4", 10.0],
+    ["#b-n5", 10.7],
+  ];
+  for (const [sel, t0] of thoughts) {
+    tl.fromTo(
+      sel,
+      { opacity: 0, y: 34 },
+      { opacity: 0.7, y: 0, duration: 0.5, ease: "power2.out" },
+      t0
+    );
+    tl.to(sel, { opacity: 0, y: -42, duration: 0.9, ease: "power1.in" }, Math.min(t0 + 1.5, 11.55));
+  }
+
+  tl.seek(0);
+</script>
+</template>
