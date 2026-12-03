@@ -1,0 +1,250 @@
+<template id="apple-template">
+  <style>
+    @font-face {
+      font-family: "FilmDisplay";
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "FilmDisplay";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-wall);
+      font-family: "FilmDisplay", sans-serif;
+    }
+    #root .a-world {
+      position: absolute;
+      inset: 0;
+    }
+    #root .a-world > svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    #root .a-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #root .a-title-box {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 116px;
+      text-align: right;
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      color: var(--color-ink);
+    }
+    #root .a-w {
+      display: inline-block;
+    }
+    #root .a-acc {
+      color: var(--color-accent);
+    }
+    #root .a-label {
+      position: absolute;
+      font-size: 56px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--color-ink);
+      white-space: nowrap;
+    }
+    #root .a-l1 {
+      left: 760px;
+      top: 200px;
+    }
+    #root .a-lead1 {
+      position: absolute;
+      left: 618px;
+      top: 231px;
+      width: 140px;
+      height: 3px;
+      background: var(--color-ink);
+      opacity: 0.55;
+    }
+    #root .a-l2 {
+      left: 1160px;
+      top: 500px;
+    }
+    #root .a-l3 {
+      left: 1300px;
+      top: 326px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="apple" data-width="1920" data-height="1080">
+    <div class="a-world" data-layout-allow-overflow>
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <!-- wall -->
+        <rect x="0" y="0" width="1920" height="1080" fill="var(--color-wall)" />
+
+        <!-- window: the source -->
+        <g id="a-window">
+          <rect x="110" y="90" width="360" height="380" fill="#9CC9E8" />
+          <rect x="110" y="90" width="360" height="380" fill="none" stroke="#FFF7EA" stroke-width="16" />
+          <line x1="290" y1="98" x2="290" y2="462" stroke="#FFF7EA" stroke-width="12" />
+          <line x1="118" y1="280" x2="462" y2="280" stroke="#FFF7EA" stroke-width="12" />
+          <rect x="92" y="470" width="396" height="22" fill="#FFF7EA" />
+        </g>
+
+        <!-- sunlight shaft: window -> behind the apple's left cheek -->
+        <polygon id="a-shaft" points="355,321 445,279 605,619 515,661" fill="#FFFCF0" fill-opacity="0.55" />
+
+        <!-- seven colour bands riding the shaft (grow at 3.0, six absorbed 5.5+, red retracts 7.05) -->
+        <g transform="translate(400,300) rotate(64.79)">
+          <g class="a-strip-g"><rect id="a-strip-0" x="0" y="-47.9" width="375.77" height="10" fill="#8B45D6" /></g>
+          <g class="a-strip-g"><rect id="a-strip-1" x="0" y="-33.6" width="375.77" height="10" fill="#4A3FC0" /></g>
+          <g class="a-strip-g"><rect id="a-strip-2" x="0" y="-19.3" width="375.77" height="10" fill="#2F6FD0" /></g>
+          <g class="a-strip-g"><rect id="a-strip-3" x="0" y="-5" width="375.77" height="10" fill="#3FA85C" /></g>
+          <g class="a-strip-g"><rect id="a-strip-4" x="0" y="9.3" width="375.77" height="10" fill="#F5C531" /></g>
+          <g class="a-strip-g"><rect id="a-strip-5" x="0" y="23.6" width="375.77" height="10" fill="#F08A24" /></g>
+          <g class="a-strip-g"><rect id="a-strip-6" x="0" y="37.9" width="375.77" height="10" fill="#D8382A" /></g>
+        </g>
+
+        <!-- the apple -->
+        <g id="a-apple">
+          <ellipse cx="700" cy="864" rx="190" ry="22" fill="#6B421F" fill-opacity="0.38" />
+          <ellipse cx="700" cy="645" rx="195" ry="215" fill="#D8382A" />
+          <path d="M700,430 A195,215 0 0,1 700,860 A150,215 0 0,0 700,430 Z" fill="#A82A1F" fill-opacity="0.9" />
+          <ellipse cx="612" cy="515" rx="44" ry="28" fill="#FFE3CF" fill-opacity="0.7" transform="rotate(-24 612 515)" />
+          <path d="M700,436 C695,412 699,394 711,380" stroke="#5A3A22" stroke-width="14" fill="none" stroke-linecap="round" />
+          <path d="M688,394 C654,368 616,372 602,384 C618,412 658,414 688,394 Z" fill="#3E7A48" />
+        </g>
+
+        <!-- the surviving red ray: apple's top -> the eye (draws 7.05-8.8, exits frame right) -->
+        <path
+          id="a-ray"
+          d="M735,432 L1560,200"
+          pathLength="857"
+          stroke="#D8382A"
+          stroke-width="10"
+          stroke-linecap="round"
+          fill="none"
+          stroke-dasharray="857"
+          stroke-dashoffset="858"
+        />
+      </svg>
+    </div>
+
+    <div id="a-title" class="clip a-layer" data-start="0.4" data-duration="2.6" data-track-index="2">
+      <div class="a-title-box">
+        <span class="a-w">YOUR</span> <span class="a-w">APPLE</span>
+        <span class="a-w a-acc">ISN'T</span> <span class="a-w">RED</span>
+      </div>
+    </div>
+
+    <div id="a-cap1" class="clip a-layer" data-start="3" data-duration="2.45" data-track-index="2">
+      <div class="a-label a-l1">SUNLIGHT CARRIES EVERY COLOUR</div>
+      <i class="a-lead1"></i>
+    </div>
+
+    <div id="a-cap2" class="clip a-layer" data-start="5.35" data-duration="1.68" data-track-index="2">
+      <div class="a-label a-l2">SIX ARE ABSORBED</div>
+    </div>
+
+    <div id="a-cap3" class="clip a-layer" data-start="7.1" data-duration="1.68" data-track-index="2">
+      <div class="a-label a-l3">RED BOUNCES OFF</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // camera: dead static medium on the apple (the film's only other move is scene 2's pull-back)
+    tl.set(".a-world", { scale: 1.35, x: 270, y: -27 }, 0);
+
+    // title: per-word blur-in, dead still while read, word-by-word blur-out
+    tl.fromTo(
+      ".a-w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" },
+      0.4,
+    );
+    tl.to(".a-w", { opacity: 0, filter: "blur(6px)", duration: 0.15, stagger: 0.05, ease: "power2.in" }, 2.62);
+
+    // white light opens into its seven colours, sliding down the shaft
+    tl.fromTo(
+      ".a-strip-g",
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        transformOrigin: "0% 50%",
+        duration: 0.45,
+        stagger: 0.05,
+        ease: "power2.out",
+      },
+      3.0,
+    );
+
+    // caption 1 + leader
+    tl.fromTo(
+      "#a-cap1",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" },
+      3.0,
+    );
+    tl.to("#a-cap1", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 5.24);
+
+    // six colours are swallowed by the skin, one after another
+    for (let i = 0; i < 6; i++) {
+      tl.fromTo(
+        "#a-strip-" + i,
+        { attr: { x: 0, width: 375.77 } },
+        { attr: { x: 375.77, width: 0 }, duration: 0.35, ease: "power2.in" },
+        5.5 + i * 0.12,
+      );
+    }
+
+    // caption 2
+    tl.fromTo(
+      "#a-cap2",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" },
+      5.35,
+    );
+    tl.to("#a-cap2", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 6.85);
+
+    // red does not stay: it leaves by the other route
+    tl.fromTo(
+      "#a-strip-6",
+      { attr: { x: 0, width: 375.77 } },
+      { attr: { x: 375.77, width: 0 }, duration: 0.28, ease: "power2.in" },
+      7.05,
+    );
+    tl.fromTo(
+      "#a-ray",
+      { strokeDashoffset: 858 },
+      { strokeDashoffset: 92.4, duration: 1.75, ease: "power1.inOut" },
+      7.05,
+    );
+
+    // caption 3
+    tl.fromTo(
+      "#a-cap3",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" },
+      7.1,
+    );
+    tl.to("#a-cap3", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 8.58);
+
+    window.__timelines["apple"] = tl;
+  </script>
+</template>

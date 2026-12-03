@@ -1,0 +1,225 @@
+<template id="eye-template">
+  <style>
+    @font-face {
+      font-family: "FilmDisplay";
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "FilmDisplay";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-wall);
+      font-family: "FilmDisplay", sans-serif;
+    }
+    #root .e-world {
+      position: absolute;
+      inset: 0;
+    }
+    #root .e-world > svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    #root .e-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #root .e-line-box {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 900px;
+      text-align: left;
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.005em;
+      color: #fff4e2;
+      white-space: nowrap;
+    }
+    #root .e-acc {
+      color: #ff9d8f;
+    }
+  </style>
+
+  <div id="root" data-composition-id="eye" data-width="1920" data-height="1080">
+    <div class="e-world" data-layout-allow-overflow>
+      <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="e-head-clip">
+            <ellipse cx="1706" cy="266" rx="166" ry="210" />
+          </clipPath>
+        </defs>
+
+        <!-- wall -->
+        <rect x="0" y="0" width="1920" height="1080" fill="var(--color-wall)" />
+
+        <!-- window: the source -->
+        <g id="e-window">
+          <rect x="110" y="90" width="360" height="380" fill="#9CC9E8" />
+          <rect x="110" y="90" width="360" height="380" fill="none" stroke="#FFF7EA" stroke-width="16" />
+          <line x1="290" y1="98" x2="290" y2="462" stroke="#FFF7EA" stroke-width="12" />
+          <line x1="118" y1="280" x2="462" y2="280" stroke="#FFF7EA" stroke-width="12" />
+          <rect x="92" y="470" width="396" height="22" fill="#FFF7EA" />
+        </g>
+
+        <!-- the watcher: profile facing left, standing at the counter -->
+        <g id="e-person">
+          <path
+            d="M1460,1080 L1460,800 C1460,660 1540,570 1650,548 L1800,548 C1890,570 1930,660 1930,800 L1930,1080 Z"
+            fill="#3D6A8E"
+          />
+          <path d="M1656,430 L1656,560 L1798,560 L1798,430 Z" fill="#D29A72" />
+          <ellipse cx="1706" cy="266" rx="166" ry="210" fill="#E8B48C" />
+          <path
+            d="M1541,252 C1528,262 1512,278 1512,290 C1512,300 1522,306 1536,306 L1546,306 C1545,286 1544,266 1543,250 Z"
+            fill="#E8B48C"
+          />
+          <g clip-path="url(#e-head-clip)">
+            <path
+              d="M1470,110 C1570,104 1672,126 1750,172 C1778,206 1786,266 1782,322 C1778,376 1794,418 1826,444 L1966,470 L1966,-90 L1470,-90 Z"
+              fill="#2E2620"
+            />
+          </g>
+          <path d="M1726,244 C1752,238 1766,262 1758,286 C1752,304 1734,306 1726,294 Z" fill="#D29A72" />
+
+          <!-- eye: the ray's destination -->
+          <g id="e-eyeg">
+            <path d="M1548,200 Q1606,116 1664,200 Q1606,284 1548,200 Z" fill="#FFF9EF" stroke="#2E2620" stroke-width="5" />
+            <circle cx="1606" cy="200" r="30" fill="#3A2E28" />
+            <circle id="e-pupil" cx="1606" cy="200" r="14" fill="#141009" />
+            <circle cx="1597" cy="190" r="6" fill="#FFF9EF" fill-opacity="0.9" />
+          </g>
+        </g>
+
+        <!-- counter -->
+        <rect x="0" y="830" width="1920" height="60" fill="#B57A44" />
+        <rect x="0" y="830" width="1920" height="6" fill="#C98F55" />
+        <rect x="0" y="890" width="1920" height="190" fill="var(--color-wood)" />
+
+        <!-- sunlight shaft -->
+        <polygon points="355,321 445,279 605,619 515,661" fill="#FFFCF0" fill-opacity="0.55" />
+
+        <!-- the apple -->
+        <g id="e-apple">
+          <ellipse cx="700" cy="864" rx="190" ry="22" fill="#6B421F" fill-opacity="0.38" />
+          <ellipse cx="700" cy="645" rx="195" ry="215" fill="#D8382A" />
+          <path d="M700,430 A195,215 0 0,1 700,860 A150,215 0 0,0 700,430 Z" fill="#A82A1F" fill-opacity="0.9" />
+          <ellipse cx="612" cy="515" rx="44" ry="28" fill="#FFE3CF" fill-opacity="0.7" transform="rotate(-24 612 515)" />
+          <path d="M700,436 C695,412 699,394 711,380" stroke="#5A3A22" stroke-width="14" fill="none" stroke-linecap="round" />
+          <path d="M688,394 C654,368 616,372 602,384 C618,412 658,414 688,394 Z" fill="#3E7A48" />
+        </g>
+
+        <!-- every surface sends light to the same eye -->
+        <path
+          id="e-ray4"
+          d="M470,200 L1560,200"
+          pathLength="1090"
+          stroke="#EAF6FF"
+          stroke-width="6"
+          stroke-linecap="round"
+          fill="none"
+          stroke-dasharray="1090"
+          stroke-dashoffset="1091"
+        />
+        <path
+          id="e-ray3"
+          d="M1100,250 L1560,200"
+          pathLength="463"
+          stroke="#FFF1D6"
+          stroke-width="6"
+          stroke-linecap="round"
+          fill="none"
+          stroke-dasharray="463"
+          stroke-dashoffset="464"
+        />
+        <path
+          id="e-ray2"
+          d="M820,476 L1560,200"
+          pathLength="790"
+          stroke="#D8382A"
+          stroke-width="7"
+          stroke-linecap="round"
+          fill="none"
+          stroke-dasharray="790"
+          stroke-dashoffset="791"
+        />
+        <path
+          id="e-ray1"
+          d="M735,432 L1560,200"
+          pathLength="857"
+          stroke="#D8382A"
+          stroke-width="10"
+          stroke-linecap="round"
+          fill="none"
+          stroke-dasharray="857"
+          stroke-dashoffset="92.4"
+        />
+
+        <!-- light arrives -->
+        <circle id="e-flash" cx="1560" cy="200" r="0" fill="#FFFDF4" />
+      </svg>
+    </div>
+
+    <div id="e-line" class="clip e-layer" data-start="3.65" data-duration="2.55" data-track-index="2">
+      <div class="e-line-box">YOU SEE WHAT AN OBJECT <span class="e-acc">REFLECTS</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // the film's one camera move: tight on the eye, then the room it belongs to
+    tl.fromTo(
+      ".e-world",
+      { scale: 5.5, x: -3520, y: 1870 },
+      { scale: 1, x: 0, y: 0, duration: 1.75, ease: "power2.inOut" },
+      1.85,
+    );
+
+    // the ray's last stretch crosses the frame into the pupil
+    tl.fromTo("#e-ray1", { strokeDashoffset: 92.4 }, { strokeDashoffset: 0, duration: 0.55, ease: "power1.inOut" }, 0);
+
+    // arrival: light on the eye, the pupil narrows, one blink
+    tl.fromTo("#e-flash", { attr: { r: 0 } }, { attr: { r: 16 }, duration: 0.3, ease: "power3.out" }, 0.55);
+    tl.to("#e-flash", { attr: { r: 0 }, duration: 0.4, ease: "power2.in" }, 0.9);
+    tl.fromTo("#e-pupil", { attr: { r: 14 } }, { attr: { r: 9 }, duration: 0.2, ease: "power2.out" }, 0.55);
+    tl.to("#e-eyeg", { scaleY: 0.06, duration: 0.08, ease: "power2.in", svgOrigin: "1606 200" }, 0.95);
+    tl.to("#e-eyeg", { scaleY: 1, duration: 0.1, ease: "power2.out", svgOrigin: "1606 200" }, 1.03);
+
+    // as the camera lets go, the rest of the room proves the same thing
+    tl.fromTo("#e-ray4", { strokeDashoffset: 1091 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 2.4);
+    tl.fromTo("#e-ray3", { strokeDashoffset: 464 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 2.7);
+    tl.fromTo("#e-ray2", { strokeDashoffset: 791 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 3.0);
+
+    // the one idea, held to the last frame
+    tl.fromTo(
+      "#e-line",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power3.out" },
+      3.65,
+    );
+
+    // the watcher blinks once more while the line is read
+    tl.to("#e-eyeg", { scaleY: 0.06, duration: 0.08, ease: "power2.in", svgOrigin: "1606 200" }, 4.9);
+    tl.to("#e-eyeg", { scaleY: 1, duration: 0.1, ease: "power2.out", svgOrigin: "1606 200" }, 4.98);
+
+    window.__timelines["eye"] = tl;
+  </script>
+</template>
